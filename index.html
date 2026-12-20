@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quy hoạch TP.HCM 100 năm</title>
+<meta name="claude:search" content="Website tra cứu 26 bản vẽ Quy hoạch tổng thể TP.HCM thời kỳ 2025–2050, tầm nhìn 100 năm. Người xem lọc bản đồ theo chủ đề, tìm theo từ khóa, mở từng bản đồ để phóng to và đọc tóm tắt, số liệu chính. Giao diện sáng tối, bố cục lưới thẻ kèm khung chi tiết, giống một thư viện bản vẽ quy hoạch.">
+<meta name="description" content="Tra cứu 26 bản vẽ Quy hoạch tổng thể TP.HCM 2025–2050, tầm nhìn 100 năm theo chủ đề.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#" id="brand">
+      <span class="brand-mark" aria-hidden="true">100</span>
+      <span class="brand-text"><b>Quy hoạch TP.HCM</b><small>2025–2050 · tầm nhìn 100 năm</small></span>
+    </a>
+    <label class="search" for="q">
+      <span class="sr">Tìm bản đồ</span>
+      <input id="q" type="search" placeholder="Tìm: metro, cấp nước, Cần Giờ, GRDP…" autocomplete="off">
+    </label>
+    <button class="btn" id="theme" type="button" aria-label="Đổi giao diện sáng tối">Sáng / Tối</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro" aria-labelledby="h1">
+    <h1 id="h1">26 bản vẽ, một nơi tra cứu</h1>
+    <p>Chọn chủ đề bên dưới hoặc gõ từ khóa. Bấm vào một bản đồ để phóng to, xem tóm tắt và các số liệu đọc được từ chính bản vẽ.</p>
+    <dl class="stats" id="stats"></dl>
+  </section>
+
+  <nav class="chips" id="chips" aria-label="Chủ đề"></nav>
+
+  <div class="count" id="count" aria-live="polite"></div>
+  <section class="grid" id="grid" aria-label="Danh sách bản đồ"></section>
+
+  <section class="kpi" id="kpi" aria-labelledby="kpi-h">
+    <h2 id="kpi-h">Chỉ tiêu chính theo mốc</h2>
+    <p class="muted">Lấy từ bản vẽ 23 (Định hướng phát triển kinh tế – xã hội). Khoảng giá trị là khoảng ghi trên bản vẽ.</p>
+    <div class="kpi-grid">
+      <figure class="chart" id="chart-grdp"><figcaption>GRDP, tỷ USD (giá hiện hành)</figcaption></figure>
+      <figure class="chart" id="chart-pop"><figcaption>Dân số, triệu người</figcaption></figure>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><b>Lưu ý nguồn.</b> Hình ảnh là bộ bản vẽ kèm hồ sơ Quy hoạch tổng thể TP.HCM thời kỳ 2025–2050, tầm nhìn 100 năm (đơn vị tư vấn ghi trên bản vẽ: VIUP, BCG, Nikken). Phần tóm tắt và số liệu do người làm web đọc lại từ bản vẽ, chưa đối chiếu từng chữ với Quyết định 7308/QĐ-UBND. Cần trích dẫn chính thức thì dùng văn bản gốc.</p>
+    <p>Các bản vẽ ghi: hồ sơ đang tiếp tục được rà soát, hoàn thiện theo khoản 8 Điều 10, Nghị quyết 53/2026/NQ-HĐND.</p>
+  </footer>
+</main>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="v-title" hidden>
+  <div class="v-bar">
+    <button class="icon-btn" id="v-close" type="button" aria-label="Đóng">✕</button>
+    <div class="v-head"><span class="v-no" id="v-no"></span><h2 id="v-title"></h2></div>
+    <div class="v-tools">
+      <button class="btn" id="v-prev" type="button">‹ Trước</button>
+      <button class="btn" id="v-next" type="button">Sau ›</button>
+    </div>
+  </div>
+  <div class="v-body">
+    <div class="v-stage" id="stage" tabindex="0" aria-label="Bản đồ. Kéo để di chuyển, lăn chuột để phóng to.">
+      <img id="v-img" alt="" draggable="false">
+      <div class="zoom">
+        <button class="btn" id="z-in" type="button" aria-label="Phóng to">+</button>
+        <button class="btn" id="z-out" type="button" aria-label="Thu nhỏ">−</button>
+        <button class="btn" id="z-fit" type="button">Vừa khung</button>
+      </div>
+    </div>
+    <aside class="v-side" id="v-side"></aside>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
